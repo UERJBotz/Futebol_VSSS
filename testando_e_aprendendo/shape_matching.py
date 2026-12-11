@@ -50,7 +50,7 @@ def find(mask, tela, a_min=700, tag="0"):
         else:
             rect = cv2.minAreaRect(cnt)
             box = cv2.boxPoints(rect)
-            box = np.int0(box)
+            box = np.int32(box)
             if tela is not None:
                 cv2.drawContours(tela, [box], 0, (0, 0, 255), 2)
 

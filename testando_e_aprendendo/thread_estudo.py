@@ -28,18 +28,10 @@ class video_thread:
     def __init__(self, src=0):
         self.cap = cv2.VideoCapture(src, cv2.CAP_DSHOW)
         self.cap.set(cv2.CAP_PROP_FPS, 120)
-        if int((cv2.__version__).split(".")[0]) < 3:
-            fps = self.cap.get(cv2.cv.CV_CAP_PROP_FPS)
-            print(
-                "Frames per second using video.get(cv2.cv.CV_CAP_PROP_FPS): {0}".format(
-                    fps
-                )
-            )
-        else:
-            fps = self.cap.get(cv2.CAP_PROP_FPS)
-            print(
-                "Frames per second using video.get(cv2.CAP_PROP_FPS) : {0}".format(fps)
-            )
+        fps = self.cap.get(cv2.CAP_PROP_FPS)
+        print(
+            "Frames per second using video.get(cv2.CAP_PROP_FPS) : {0}".format(fps)
+        )
         (self.grabbed, self.frame) = self.cap.read()
         self.Flag_on = False
         self.n = 0

@@ -33,7 +33,7 @@ def hue2ttkColor(hue):
 
 def tk_icon(w, h, path):
     img = Image.open(path)
-    img = img.convert("RGBA").resize((w, h), Image.LANCZOS)
+    img = img.convert("RGBA").resize((w, h), Image.Resampling.LANCZOS)
     # icon = PhotoImage( file = path )
     icon = ImageTk.PhotoImage(img)
     return icon
@@ -297,12 +297,8 @@ class video_thread:
         self.Flag_running = False
         self.cap = cv2.VideoCapture(src)  # , api)
         self.cap.set(cv2.CAP_PROP_FPS, 120)
-        if int((cv2.__version__).split(".")[0]) < 3:
-            fps = self.cap.get(cv2.cv.CV_CAP_PROP_FPS)
-            print(f"Frames per second using video.get(cv2.cv.CV_CAP_PROP_FPS): {fps}")
-        else:
-            fps = self.cap.get(cv2.CAP_PROP_FPS)
-            print(f"Frames per second using video.get(cv2.CAP_PROP_FPS) : {fps}")
+        fps = self.cap.get(cv2.CAP_PROP_FPS)
+        print(f"Frames per second using video.get(cv2.CAP_PROP_FPS) : {fps}")
         (self.grabbed, self.frame) = self.cap.read()
         self.Flag_on = True
         self.n = 0
@@ -866,7 +862,7 @@ class ball_tag:
         self.label_R.grid(column=0, row=1)
 
         img = Image.open(self.image_path)
-        img = img.resize((self.w, self.w), Image.ANTIALIAS)
+        img = img.resize((self.w, self.w), Image.Resampling.LANCZOS)
         pic = ImageTk.PhotoImage(img)
         self.tag.configure(image=pic)
         self.tag.image = pic
@@ -943,9 +939,12 @@ class mode_selection:
         self.select = opt
         for i, name in enumerate(self.options):
             img = Image.open(os.path.join(self.images_path, self.images[i]))
+            img = img.convert("RGBA")
             if name != opt:
-                img = ImageOps.grayscale(img)
-            img = img.convert("RGBA").resize((self.w, self.w), Image.ANTIALIAS)
+                alpha = img.getchannel("A")
+                img = ImageOps.grayscale(img.convert("RGB")).convert("RGBA")
+                img.putalpha(alpha)
+            img = img.resize((self.w, self.w), Image.Resampling.LANCZOS)
             if name != opt:
                 self.opt_l_name[name].config(foreground="white")
             else:

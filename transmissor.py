@@ -13,7 +13,7 @@ def begin(porta):
             if host.port == porta:
                 print("[SERIAL] port ->", host.port)
                 return True
-        host = serial.Serial(porta, 115200, timeout=0.1, writeTimeout=0.1)
+        host = serial.Serial(porta, 115200, timeout=0.1, write_timeout=0.1)
         print("[SERIAL] port ->", host.port)
         return True
     else:
@@ -29,7 +29,7 @@ def begin_host(porta):
             if host.port == porta:
                 print("[SERIAL] port ->", host.port)
                 return True
-        host = serial.Serial(porta, 115200, timeout=0.1, writeTimeout=0.1)
+        host = serial.Serial(porta, 115200, timeout=0.1, write_timeout=0.1)
         print("[SERIAL] port ->", host.port)
         return (host, True)
     else:
@@ -118,7 +118,7 @@ if __name__ == "__main__":
 
     while True:
         if host is not None:
-            if host.isOpen() == False:
+            if not host.is_open:
                 print(".")
                 host.open()
             else:

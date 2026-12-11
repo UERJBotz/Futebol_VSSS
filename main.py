@@ -208,7 +208,6 @@ def loop():
     global N, timeout1
 
     if gui.camera.cap.available() > 0:
-
         img = gui.camera.read()
         h, w, _ = img.shape
         MIN = int((h - 1) * gui.painel_visão.sliders["Y0"].get() / 100.0)
@@ -279,6 +278,7 @@ def loop():
 
         ## [3] ##
         ## Input vision data ============================================
+        centro = int(campo_mm_x / 2) + 1j * int(campo_mm_y / 2)
         pos, theta, bot_ok = centro, 0, False # mudar pra bot_existe
         for time in ("team_blue", "team_yellow"):
             for ID, bot in vs_info.teams[time].items():
@@ -286,8 +286,6 @@ def loop():
                 break
 
         ball, ball_ok = vs_info.ball.pos, vs_info.ball.ok
-
-        centro = int(campo_mm_x / 2) + 1j * int(campo_mm_y / 2)
 
         x = y = vl = vr = dist = erro = d_theta = 0
         erro_l = erro_g = 0

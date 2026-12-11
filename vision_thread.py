@@ -79,12 +79,12 @@ def match_contours(contours, shape="rect", tela=None): #TODO: tipos (principalme
             dimension = np.array([int(radius), int(radius)], np.uint32)
             vector = np.array([0, 0], np.uint32)
             rect = cv2.minAreaRect(cnt)
-            box = np.int0(cv2.boxPoints(rect))
+            box = np.int32(cv2.boxPoints(rect))
             center = np.array(center, np.uint32)
             # cv2.circle(tela, center,l,(0,0,255),2)
         else:
             rect = cv2.minAreaRect(cnt)
-            box = np.int0(cv2.boxPoints(rect))
+            box = np.int32(cv2.boxPoints(rect))
             center, vector, dimension = rect_coord(box)
             if tela is not None:
                 plot_arrow(tela, center, np.array(50 * vector, np.int32))
@@ -249,7 +249,7 @@ def vision(img: np.ndarray, cfg: vision_conf, conv: int) -> tuple[vision_info, d
             mask |= cv2.inRange(
                 hsv, (0, cfg.s_min, cfg.v_min), (cfg.colors["MAX"][color], 255, 255)
             )
-        color_img[np.array(mask, np.bool8)] = [cfg.colors["MEAN"][color], 255, 255]
+        color_img[mask.astype(np.bool_)] = [cfg.colors["MEAN"][color], 255, 255]
         # MASK ----------------------------------------------------------
 
         # OBTENÇÃO DAS INFORMAÇÕES DE CADA COR --------------------------
