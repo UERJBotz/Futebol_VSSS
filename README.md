@@ -4,6 +4,7 @@ Visão, comunicação, controle e planejamento de trajetorias pra uso no Futebol
 # Bibliotecas:
 * Numpy
 * OpenCV
+* Pillow
 * Tkinter
 * ttkthemes
 * PySerial
